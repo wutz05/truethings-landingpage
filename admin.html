@@ -1747,6 +1747,7 @@ footer { color: var(--muted); font-size: 12px; margin-top: 22px; line-height: 1.
     { name: 'Vox-Collagen', videos: ['071-shaky-bridge'] }, // the first collage ran on the explainer accounts (26.11.)
     { name: 'Paar-Quiz', accounts: QUIZ_ACCOUNTS, from: '2026-11-27' },
     { name: 'Erklärvideos', accounts: QUIZ_ACCOUNTS },
+    { name: 'Send-Slideshows', accounts: ['truethings.questions', 'lina.truethings'], from: '2026-12-18' }, // A–D slideshows from the queue, replaced the collages
     { name: 'Vox-Collagen', accounts: ['truethings.questions', 'lina.truethings'] },
     { name: 'Handschrift-Slideshows', workflows: ['Handschrift-Szenen'] },
     { name: 'Branded-Slideshows', workflows: ['Branded Slideshows', 'Branded Deutsch'] },
@@ -1754,7 +1755,7 @@ footer { color: var(--muted); font-size: 12px; margin-top: 22px; line-height: 1.
   /** Fixed colours, so a format keeps its colour whatever the period. */
   const FORMAT_COLOR = {
     'Paar-Quiz': 'var(--series-1)', 'Vox-Collagen': 'var(--series-2)', 'Erklärvideos': 'var(--cat-3)',
-    'Handschrift-Slideshows': 'var(--cat-slides)', 'Branded-Slideshows': 'var(--cat-4)', 'Sonstige Videos': 'var(--cat-5)', 'Sonstige Slideshows': 'var(--cat-6)',
+    'Handschrift-Slideshows': 'var(--cat-slides)', 'Branded-Slideshows': 'var(--cat-4)', 'Send-Slideshows': 'var(--cat-5)', 'Sonstige Videos': 'var(--none)', 'Sonstige Slideshows': 'var(--cat-6)',
   };
   const formatColor = (name) => FORMAT_COLOR[name] || 'var(--none)';
   function formatOf(v, c) {
