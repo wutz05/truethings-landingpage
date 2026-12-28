@@ -30,7 +30,7 @@
   --bad: #c42f39;
   --bad-soft: rgba(196, 47, 57, .09);
   --brand: #f4339a;
-  --cat-3: #e08a0b; --cat-4: #17936b; --cat-5: #7c5ce0; --cat-6: #d9472b; --cat-slides: #12a3b4;
+  --cat-3: #e08a0b; --cat-4: #17936b; --cat-5: #7c5ce0; --cat-6: #d9472b; --cat-7: #7d8f10; --cat-slides: #12a3b4;
   --shadow: 0 1px 2px rgba(42, 26, 34, .05), 0 4px 16px -8px rgba(42, 26, 34, .08);
   --tooltip: #1d1a1c;
   --tooltip-text: #ffffff;
@@ -46,7 +46,7 @@
     --series-1: #ec3d98; --series-2: #3987e5; --track: #3a2131; --none: #6b6368;
     --good: #46c77a; --bad: #f07070; --bad-soft: rgba(240, 112, 112, .12);
     --shadow: 0 1px 2px rgba(0, 0, 0, .3); --tooltip: #f6f2f4; --tooltip-text: #1d1a1c; --tooltip-2: rgba(29, 26, 28, .62);
-    --cat-3: #f0a43a; --cat-4: #36b98c; --cat-5: #9b82f0; --cat-6: #ef6a4c; --cat-slides: #34c3d3;
+    --cat-3: #f0a43a; --cat-4: #36b98c; --cat-5: #9b82f0; --cat-6: #ef6a4c; --cat-7: #b9cc45; --cat-slides: #34c3d3;
   }
 }
 :root[data-theme="dark"] {
@@ -57,7 +57,7 @@
   --series-1: #ec3d98; --series-2: #3987e5; --track: #3a2131; --none: #6b6368;
   --good: #46c77a; --bad: #f07070; --bad-soft: rgba(240, 112, 112, .12);
   --shadow: 0 1px 2px rgba(0, 0, 0, .3); --tooltip: #f6f2f4; --tooltip-text: #1d1a1c; --tooltip-2: rgba(29, 26, 28, .62);
-  --cat-3: #f0a43a; --cat-4: #36b98c; --cat-5: #9b82f0; --cat-6: #ef6a4c; --cat-slides: #34c3d3;
+  --cat-3: #f0a43a; --cat-4: #36b98c; --cat-5: #9b82f0; --cat-6: #ef6a4c; --cat-7: #b9cc45; --cat-slides: #34c3d3;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -340,6 +340,7 @@ td a.num-link:hover { border-bottom-style: solid; }
 .queue-cal .q-cell b { display: block; font-weight: 600; font-size: 13px; line-height: 1.3; white-space: normal; min-width: 130px; }
 .queue-cal .q-cell span { color: var(--muted); font-size: 12px; }
 .queue-cal td.q-gap { color: var(--bad); background: var(--bad-soft); font-size: 12.5px; font-weight: 600; }
+.queue-cal .q-cell .q-free { display: block; color: var(--bad); font-weight: 600; }
 .queue-cal td.q-done b { color: var(--text-2); font-weight: 500; }
 .chart .bar { fill: var(--series-1); }
 .chart .bar.dim { opacity: .45; }
@@ -1744,10 +1745,11 @@ footer { color: var(--muted); font-size: 12px; margin-top: 22px; line-height: 1.
   // accounts is a new rule here (and maybe in SLIDESHOWS in admin-content).
   const QUIZ_ACCOUNTS = ['lara65163', 'truethings.app', 'sara.fdg', 'truethings_app'];
   const FORMAT_RULES = [
+    { name: 'Send-Slideshows', match: /^s\d{3}-/ }, // by name: since 30.12. they also fill the noon slot of the quiz accounts
+    { name: 'Typ-Slideshows', match: /^t\d{3}-/ }, // "Which animal is your boyfriend?", a variation of the Send-Slideshows (@bea.relationship)
     { name: 'Vox-Collagen', videos: ['071-shaky-bridge'] }, // the first collage ran on the explainer accounts (26.11.)
     { name: 'Paar-Quiz', accounts: QUIZ_ACCOUNTS, from: '2026-11-27' },
     { name: 'Erklärvideos', accounts: QUIZ_ACCOUNTS },
-    { name: 'Send-Slideshows', accounts: ['truethings.questions', 'lina.truethings'], from: '2026-12-18' }, // A–D slideshows from the queue, replaced the collages
     { name: 'Vox-Collagen', accounts: ['truethings.questions', 'lina.truethings'] },
     { name: 'Handschrift-Slideshows', workflows: ['Handschrift-Szenen'] },
     { name: 'Branded-Slideshows', workflows: ['Branded Slideshows', 'Branded Deutsch'] },
@@ -1755,7 +1757,7 @@ footer { color: var(--muted); font-size: 12px; margin-top: 22px; line-height: 1.
   /** Fixed colours, so a format keeps its colour whatever the period. */
   const FORMAT_COLOR = {
     'Paar-Quiz': 'var(--series-1)', 'Vox-Collagen': 'var(--series-2)', 'Erklärvideos': 'var(--cat-3)',
-    'Handschrift-Slideshows': 'var(--cat-slides)', 'Branded-Slideshows': 'var(--cat-4)', 'Send-Slideshows': 'var(--cat-5)', 'Sonstige Videos': 'var(--none)', 'Sonstige Slideshows': 'var(--cat-6)',
+    'Handschrift-Slideshows': 'var(--cat-slides)', 'Branded-Slideshows': 'var(--cat-4)', 'Send-Slideshows': 'var(--cat-5)', 'Typ-Slideshows': 'var(--cat-7)', 'Sonstige Videos': 'var(--none)', 'Sonstige Slideshows': 'var(--cat-6)',
   };
   const formatColor = (name) => FORMAT_COLOR[name] || 'var(--none)';
   function formatOf(v, c) {
@@ -1764,6 +1766,7 @@ footer { color: var(--muted); font-size: 12px; margin-top: 22px; line-height: 1.
       if (Boolean(r.workflows) !== Boolean(v.workflow)) continue;
       if (r.workflows && !r.workflows.includes(v.workflow)) continue;
       if (r.videos && !r.videos.includes(v.video)) continue;
+      if (r.match && !r.match.test(v.video)) continue;
       if (r.accounts && !r.accounts.includes(c.username)) continue;
       if (r.from && day < r.from) continue;
       return r.name;
@@ -2009,13 +2012,22 @@ footer { color: var(--muted); font-size: 12px; margin-top: 22px; line-height: 1.
   /** Every day from `from` to `to`, also ahead of today (daysBetween stops at today). */
   const daySpan = (from, to) => { const out = []; for (let d = from; d <= to; d = addDays(d, 1)) out.push(d); return out; };
 
+  /** Posts per day every account gets: noon and evening (videos/queue/config.json, "times"). */
+  const POSTS_PER_DAY = 2;
+
   function queueLanes() {
     const today = isoDay(new Date());
     const lanes = new Map();
+    // One post goes to a fixed set of accounts; the same format can run on two of them.
+    const together = new Map();
+    for (const v of [...videoData.videos, ...(videoData.slideshows || [])]) {
+      for (const c of v.channels) together.set(c.postId, [...(together.get(c.postId) || []), accountKey(c)].sort());
+    }
     const laneFor = (v, c) => {
       const f = formatOf(v, c);
-      const key = `${f}|${c.lang}`;
-      if (!lanes.has(key)) lanes.set(key, { key, format: f, lang: c.lang, auto: Boolean(v.workflow), accounts: new Map(), past: new Map(), posts: new Map(), out: new Map(), lastOut: null });
+      const group = together.get(c.postId).join(' ');
+      const key = `${f}|${c.lang}|${group}`;
+      if (!lanes.has(key)) lanes.set(key, { key, group, format: f, lang: c.lang, auto: Boolean(v.workflow), accounts: new Map(), past: new Map(), posts: new Map(), out: new Map(), lastOut: null });
       return lanes.get(key);
     };
     for (const v of [...videoData.videos, ...(videoData.slideshows || [])]) {
@@ -2045,7 +2057,8 @@ footer { color: var(--muted); font-size: 12px; margin-top: 22px; line-height: 1.
       const posts = [...l.posts.values()].sort((a, b) => (a.at < b.at ? -1 : 1));
       const last = posts.length ? posts[posts.length - 1].day : null;
       const days = new Set(posts.map((p) => p.day));
-      const gaps = last ? daySpan(addDays(today, 1), last).filter((d) => !days.has(d)) : [];
+      // A lane that has not posted yet starts with its first post: the days before are no gap.
+      const gaps = last ? daySpan(l.lastOut ? addDays(today, 1) : posts[0].day, last).filter((d) => !days.has(d)) : [];
       list.push({ ...l, posts, last, left: last ? dayCount(today, last) - 1 : -1, gaps });
     }
     const rank = (l) => `${l.auto ? 1 : 0}${l.format}${l.lang === 'en' ? 0 : 1}`;
@@ -2084,20 +2097,32 @@ footer { color: var(--muted); font-size: 12px; margin-top: 22px; line-height: 1.
     // The calendar: a row per day, a column per lane that is planned by hand.
     const box = $('queue-cal');
     if (!own.length) { box.replaceChildren(); return; }
+    // Formats that share their accounts share a column.
+    const columns = [...own.reduce((m, l) => m.set(l.group, [...(m.get(l.group) || []), l]), new Map()).values()];
     const end = own.reduce((a, l) => (l.last && l.last > a ? l.last : a), addDays(today, 6));
     const days = daySpan(today, end).slice(0, 28);
-    const cell = (l, day) => {
-      const posts = l.posts.filter((p) => p.day === day);
-      if (posts.length) return el('td', { class: 'q-cell' }, posts.flatMap((p) => [el('b', { text: p.title }), el('span', { text: hour(p.at) })]));
-      const out = day === today ? [...l.out.values()] : [];
-      if (out.length) return el('td', { class: 'q-cell q-done' }, out.flatMap((p) => [el('b', { text: p.title }), el('span', { text: `erschienen ${hour(p.at)}` })]));
-      return el('td', { class: 'q-gap', text: 'leer' });
+    const dot = (l) => el('span', { class: 'fmt-dot', style: `background:${formatColor(l.format)}` });
+    const cell = (col, day) => {
+      const byTime = (a, b) => (a.at < b.at ? -1 : 1);
+      const ahead = col.flatMap((l) => l.posts.filter((p) => p.day === day).map((p) => ({ ...p, l }))).sort(byTime);
+      const out = day === today ? col.flatMap((l) => [...l.out.values()].map((p) => ({ ...p, l }))).sort(byTime) : [];
+      if (!ahead.length && !out.length) return el('td', { class: 'q-gap', text: 'leer' });
+      const free = day === today ? 0 : POSTS_PER_DAY - ahead.length;
+      const row = (p, note) => [el('b', {}, [col.length > 1 ? dot(p.l) : null, p.title]), el('span', { text: note })];
+      return el('td', { class: ahead.length ? 'q-cell' : 'q-cell q-done' }, [
+        ...out.flatMap((p) => row(p, `erschienen ${hour(p.at)}`)),
+        ...ahead.flatMap((p) => row(p, hour(p.at))),
+        free > 0 ? el('span', { class: 'q-free', text: free === 1 ? '1 Platz frei' : `${free} Plätze frei` }) : null,
+      ]);
     };
+    const accountsOf = (col) => [...new Set(col.flatMap((l) => [...l.accounts.values()].map((c) => `@${c.username}`)))].join(', ');
     box.replaceChildren(el('table', { class: 'queue-cal' }, [
-      el('thead', {}, [el('tr', {}, [el('th', { text: 'Tag' }), ...own.map((l) => el('th', {}, [el('span', { class: 'fmt-dot', style: `background:${formatColor(l.format)}` }), `${l.format} ${l.lang.toUpperCase()}`]))])]),
+      el('thead', {}, [el('tr', {}, [el('th', { text: 'Tag' }), ...columns.map((col) => el('th', { title: accountsOf(col) }, [
+        ...col.map((l) => el('div', {}, [dot(l), `${l.format} ${l.lang.toUpperCase()}`])),
+      ]))])]),
       el('tbody', {}, days.map((day) => el('tr', {}, [
         el('td', { class: 'q-day' }, [dayName(day), day === today ? el('span', { text: 'heute' }) : null]),
-        ...own.map((l) => cell(l, day)),
+        ...columns.map((col) => cell(col, day)),
       ]))),
     ]));
   }
